@@ -1,0 +1,17 @@
+*.pdf
+*.log
+*.aux
+*.out
+*.bbl
+*.blg
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex
+.DS_Store
+output/
+pdf/
+*.zip

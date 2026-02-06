@@ -1,0 +1,230 @@
+%-------------------------
+% Rover Resume - Fancy Template
+% Link: https://github.com/subidit/rover-resume
+%------------------------
+
+\documentclass[10.5pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{inter} % https://tug.org/FontCatalogue/
+\renewcommand*\familydefault{\sfdefault}
+
+\usepackage{geometry}
+\geometry{
+a4paper,
+top=1.5cm,
+bottom=1.2cm,
+left=3cm,
+right=3cm,
+footskip=0.5cm
+}
+
+\tolerance=9999
+\emergencystretch=3em
+\hyphenpenalty=50
+
+\setcounter{secnumdepth}{0} % remove section numbering
+%\pdfgentounicode=1 % make ATS friendly
+
+\usepackage{enumitem}
+\setlist[itemize]{
+    itemsep=0.2ex,
+    left=0pt..1em
+}
+\setlist[description]{itemsep=0.2ex}
+\setlist[enumerate]{align=left}
+
+\usepackage[dvipsnames]{xcolor}
+% \usepackage[dvipsnames, svgnames, x11names]{xcolor} 
+% \usepackage[dvipsnames]{xcolor} % xcolor.pdf Sec.4 Colors by Name
+\usepackage{hyphenat}
+
+\colorlet{icnclr}{gray}
+\colorlet{companycolor}{RoyalBlue}
+% \colorlet [⟨type⟩]{⟨name⟩}[⟨num model⟩]{⟨color ⟩}
+% \definecolor[⟨type⟩]{⟨name⟩}{⟨model-list⟩}{⟨spec-list⟩}
+
+
+\usepackage{titlesec}
+% \titlespacing{command}{left spacing}{before spacing}{after spacing}[right]
+\titlespacing{\section}{0pt}{*0.3}{*0.3}
+\titlespacing{\subsection}{0pt}{*0}{*0}
+\titlespacing{\subsubsection}{0pt}{*0}{*0}
+% \titleformat{<command>}[<shape>]{<format>}{<label>}{<sec>}{<before-code>}[<after-code>]  
+\titleformat{\section}{\color{Sepia}\large\fontseries{black}\selectfont\uppercase}{}{}{\ruleafter}[\vspace{0.5ex}\global\RemVStrue]
+\titleformat{\subsection}{\large\fontseries{black}\selectfont}{}{}{\rvs}
+\titleformat{\subsubsection}{\large\fontseries{semibold}\selectfont}{}{}{}[\vspace{0.2ex}]
+
+\usepackage{xhfill} 
+\newcommand\ruleafter[1]{#1~\xrfill[.5ex]{0.5pt}[gray]} % add rule after title in .5 x-height 
+
+\newif\ifRemVS % remove vspace between \section & \subsection
+\newcommand{\rvs}{
+    \ifRemVS
+        \vspace{-1ex}
+    \fi
+    \global\RemVSfalse
+}
+
+
+\usepackage{fontawesome5}
+\newcommand{\icon}[2]{\color{icnclr}\faIcon{#1} #2}
+
+\usepackage[bookmarks=false]{hyperref} % [imp!]
+\hypersetup{ % https://en.wikibooks.org/wiki/LaTeX/Hyperlinks
+    colorlinks=true,
+    urlcolor=Sepia,
+    pdftitle={My Resume},
+}
+
+\usepackage[page]{totalcount}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\renewcommand{\headrulewidth}{0pt}	
+\fancyhf{}							
+\cfoot{\color{darkgray} Page \thepage{} of \totalpages}
+
+
+\begin{document}
+
+%== HEADER ==%
+\begin{center}
+    {\fontsize{30}{30}\selectfont\interthin Koushik K Dey} \\ \medskip
+    {\color{icnclr}\faEnvelope[regular]} \href{mailto:koushikforwork@gmail.com}{koushikforwork@gmail.com} $|$ 
+    {\color{icnclr}\faIcon{mobile-alt}} \href{tel:9748175792}{97481 75792} $|$
+    \icon{linkedin}{\href{https://www.linkedin.com/in/koushik-dey-41aa80111?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app}{Koushik Dey}}
+\end{center}
+\raggedright
+
+\section{Education}
+%==============
+\subsection{Indian Statistical Institute $|$ {\normalfont\textit{Master of Computer Science}} \hfill 2015 - 2017}
+\begin{itemize}
+    \item \textbf{Gold Medalist}
+\end{itemize}
+
+\subsection{Jadavpur University $|$ {\normalfont\textit{Bachelor of Civil Engineering}} \hfill 2011 - 2015}
+\begin{itemize}
+    \item First Class
+\end{itemize}
+
+\section{Experience}
+%===================
+\subsection{\textcolor{companycolor}{Sprinklr}, \textcolor{companycolor}{Director of DataScience} \hfill Sep 2021 -- Present}
+
+\subsubsection{\underline{AI Agents and Copilots}}
+\begin{itemize}
+    \item \textbf{Description:} Leading AI Copilot initiatives for automated workflows and analytics
+    \item Created automated checklist generation copilot for quality assurance processes, \textbf{saving 30-60 hours of implementation team time}
+    \item Built MCP (Model Context Protocol) servers for tool integration and task automation, collated everything using MCP Jungle (still in progress), and designed multi-agent architectures for complex workflow orchestration to build a generalized platform
+\end{itemize}
+
+\subsubsection{\underline{Conversational Analytics}}
+\begin{itemize}
+    \item \textbf{Description : } Led development of "Conversation Analytics" suite (CD, AQM, Insights Hub), \textbf{generating tens of millions in revenue}.
+    \item Currently serving \textbf{6M + hits on internal LLM with 99.999\% availability} for real-time call analysis and agent feedback.
+    \item Developed contact driver (CD), reducing the implementation time \textbf{from 5 weeks to 3 weeks} (targeting to reduce it to \textbf{1 week}).
+    \item Designed AQM system, cutting the client implementation time from \textbf{3 weeks to 4 days}.
+    \item Shipped "Insights Hub" \textbf{in 2 weeks}, providing insights into call root causes and aligning with intents.
+    \item Led \textbf{10+ production-ready POCs} for new features like sentiment analysis and topic modeling.
+    \item Built and maintained a robust technology pipeline using
+        \textbf{Kubernetes}, \textbf{Kafka}, \textbf{MongoDB},
+        \textbf{Elasticsearch}, and \textbf{Inhouse LLMs}.
+    \item Managing a scrum team of \textbf{10+ developers} (senior and junior).
+    \item Optimized LLM hosting infrastructure, \textbf{saving \$200K per year} in hosting costs.
+    \item Ensuring \textbf{Security} for PII information using masking.
+
+\end{itemize}
+
+\subsubsection{\underline{Smart Bidding and Bid Multiplier}}
+\begin{itemize}
+    \item \textbf{Description :} Generation of bids for ad slots in different channel like Meta, Linkedin, Pintrest
+    \item Multiplying those bids for different demograph showing large affinity
+        for a particular ad \textbf{automated optimization of the bidding
+        ads}.
+\end{itemize}
+
+
+\subsubsection{\underline{WorkForceManagement}}
+\begin{itemize}
+    \item \textbf{Description:} People(Work Force) Management software for contact centers.
+    \item Building the product ground up.
+    \item Using state of the art forecasting methods to predict incoming load for different partners.
+    \item Allowing adjustment into forecasting, by grading anomalies. Achieving adherence upto \textbf{98\%} on event days
+    \item Monte Carlo Simulation for computing staff requirement in omni-channel environment, in addition to natural queuing methods. Resulting in \textbf{adoption of module} for omni-channel client.
+    \item Using \textbf{Integer Programming} for generating optimal schedule
+        for agents, considering business constraints.
+    \item Automation for constraint generation (ongoing).
+    \item RL methods for \textbf{automated test case generation} in scheduling (ongoing).
+\end{itemize}
+
+
+
+\subsection{\textcolor{companycolor}{Voicezen}, \textcolor{companycolor}{Data Scientist} \hfill Jun 2019 -- Aug 2021}
+
+\subsubsection{\underline{Automated Speech Recognition (ASR)}}
+\begin{itemize}
+    \item \textbf{Description :} Creating a Speech to Text mechanism for India's Leading Telecom and DTH service Provider
+    \item Trained over \textbf{1000hr} plus data on different Indian languages like \textbf{Hindi}, \textbf{Gujarati}, \textbf{Bengali}, \textbf{Telugu} and \textbf{English} data
+    \item Exploring different models like \textbf{kaldi}, \textbf{seq2seq} (Jasper), \textbf{wav2vec2}.
+    \item Speaker Diarization for mono channel data. Used k-means quantization. Achieving \textbf{less than 10\% DER(Diarization Error Rate) for mono channels}.
+    \item Beam Search Probability boosting for certain words. Resulting in better accuracy for downstream NLP tasks. \textbf{Boosts accuracy around 5\%}
+    \item Training models for Voice Activity Detection (VAD). \textbf{Decreased VAD error rate by 12\%}
+\end{itemize}
+\subsubsection{\underline{Classic NLP}}
+\begin{itemize}
+    \item Word probability boosting in statistical LM (Language Models). 
+    \item Romanization of Indian languages using Machine Translation.
+\end{itemize}
+
+\subsection{\textcolor{companycolor}{BCS Technology}, \textcolor{companycolor}{Data Engineer} \hfill Aug 2017 -- May 2019}
+
+\subsubsection{\underline{Forecasting Ticket Sales}}
+\begin{itemize}
+    \item Forecasting Ticket Sales for different airlines using LSTM models
+\end{itemize}
+\subsubsection{\underline{Customer Segmentation}}
+\begin{itemize}
+    \item We used different clustering techniques for finding the best customers that are best suited for different classes.
+    \item Sending a proper offer to them based on the cluster neighborhood. \textbf{Increased the premium member subscription by 4.3}\%
+\end{itemize}
+
+\section{Skills}
+%===============
+\begin{description}
+    \item[Technical] MLOPS (K8s, Prometheus, AWS, GCP), Mongo, Elastic Search,
+        Kafka, vLLM, In-house hosting,
+    \item[Language] Python, C, Cpp
+    \item[SoftSkills] Managing a 12+ member team comprising of leads and ICs.
+\end{description}
+
+
+\section{Publications}
+%=================
+\begin{itemize}
+    \item Counting the minimum number of arcs in an oriented graph having weak diameter 2 $|$  Publishing in the Discrete Applied Mathematics Journal March 2025 edition $|$ \href{https://www.sciencedirect.com/science/article/abs/pii/S0166218X24005365}{Link}
+    \item Optimized Agent Shift Scheduling Using Multi-Phase Allocation Approach. Published in IEEE International Conference on Industrial Engineering and Engineering Management (IEEM2025) $|$ \href{https://ieeexplore.ieee.org/document/11357825}{Link}
+    \item Metric for measuring the goodness of Taxonomy for LLM based
+        classification using Entropy as a Measure. (Ongoing)
+\end{itemize}
+
+\section{Pet Projects / Open Source}
+%=================
+\subsection{Option Selection}
+\begin{itemize}
+    \item Used Liner programming to assign derivative position at Indian Markets
+    \item In process of making it opensource
+\end{itemize}
+
+\subsection{Vim enthusiast $|$ \href{https://github.com/beginner1729/vim-setup}{GithubLink} \hfill}
+\begin{itemize}
+    \item Custom Vim configuration with plugins and keybindings for efficient development workflow.
+\end{itemize}
+
+\subsection{GoogleFoobarChallenges $|$ \href{https://github.com/beginner1729/google-foobar-challenges}{GithubLink} \hfill}
+\begin{itemize}
+    \item Documenting my Google Foo bar Challenges
+\end{itemize}
+
+
+\end{document}
