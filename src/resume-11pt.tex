@@ -3,7 +3,7 @@
 % Link: https://github.com/subidit/rover-resume
 %------------------------
 
-\documentclass[10.5pt]{article}
+\documentclass[11pt]{article}
 
 \usepackage[T1]{fontenc}
 \usepackage{inter} % https://tug.org/FontCatalogue/
@@ -12,32 +12,26 @@
 \usepackage{geometry}
 \geometry{
 a4paper,
-top=1.5cm,
-bottom=1.2cm,
-left=3cm,
-right=3cm,
-footskip=0.5cm
+top=1.8cm,
+bottom=1in,
+left=2.5cm,
+right=2.5cm
 }
-
-\tolerance=9999
-\emergencystretch=3em
-\hyphenpenalty=50
 
 \setcounter{secnumdepth}{0} % remove section numbering
 %\pdfgentounicode=1 % make ATS friendly
 
 \usepackage{enumitem}
 \setlist[itemize]{
-    itemsep=0.2ex,
-    left=0pt..1em
+    noitemsep,
+    left=0pt..1.5em
 }
-\setlist[description]{itemsep=0.2ex}
+\setlist[description]{itemsep=0pt}
 \setlist[enumerate]{align=left}
 
 \usepackage[dvipsnames]{xcolor}
 % \usepackage[dvipsnames, svgnames, x11names]{xcolor} 
 % \usepackage[dvipsnames]{xcolor} % xcolor.pdf Sec.4 Colors by Name
-\usepackage{hyphenat}
 
 \colorlet{icnclr}{gray}
 \colorlet{companycolor}{RoyalBlue}
@@ -47,21 +41,21 @@ footskip=0.5cm
 
 \usepackage{titlesec}
 % \titlespacing{command}{left spacing}{before spacing}{after spacing}[right]
-\titlespacing{\section}{0pt}{*0.3}{*0.3}
+% \titlespacing{\section}{0pt}{*3}{*1}
 \titlespacing{\subsection}{0pt}{*0}{*0}
 \titlespacing{\subsubsection}{0pt}{*0}{*0}
 % \titleformat{<command>}[<shape>]{<format>}{<label>}{<sec>}{<before-code>}[<after-code>]  
-\titleformat{\section}{\color{Sepia}\large\fontseries{black}\selectfont\uppercase}{}{}{\ruleafter}[\vspace{0.5ex}\global\RemVStrue]
-\titleformat{\subsection}{\large\fontseries{black}\selectfont}{}{}{\rvs}
-\titleformat{\subsubsection}{\large\fontseries{semibold}\selectfont}{}{}{}[\vspace{0.2ex}]
+\titleformat{\section}{\color{Sepia}\large\fontseries{b}\selectfont\uppercase}{}{}{\ruleafter}[\global\RemVStrue]
+\titleformat{\subsection}{\large\fontseries{b}\selectfont}{}{}{\rvs}
+\titleformat{\subsubsection}{\large\fontseries{b}\selectfont}{}{}{}
 
 \usepackage{xhfill} 
-\newcommand\ruleafter[1]{#1~\xrfill[.5ex]{0.5pt}[gray]} % add rule after title in .5 x-height 
+\newcommand\ruleafter[1]{#1~\xrfill[.5ex]{1pt}[gray]} % add rule after title in .5 x-height 
 
 \newif\ifRemVS % remove vspace between \section & \subsection
 \newcommand{\rvs}{
     \ifRemVS
-        \vspace{-1ex}
+        \vspace{-1.5ex}
     \fi
     \global\RemVSfalse
 }
@@ -89,12 +83,11 @@ footskip=0.5cm
 
 %== HEADER ==%
 \begin{center}
-    {\fontsize{30}{30}\selectfont\interthin Koushik K Dey} \\ \medskip
+    {\fontsize{36}{36}\selectfont\interthin Koushik K Dey} \\ \bigskip
     {\color{icnclr}\faEnvelope[regular]} \href{mailto:koushikforwork@gmail.com}{koushikforwork@gmail.com} $|$ 
     {\color{icnclr}\faIcon{mobile-alt}} \href{tel:9748175792}{97481 75792} $|$
     \icon{linkedin}{\href{https://www.linkedin.com/in/koushik-dey-41aa80111?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app}{Koushik Dey}}
 \end{center}
-\raggedright
 
 \section{Education}
 %==============
@@ -111,37 +104,33 @@ footskip=0.5cm
 \section{Experience}
 %===================
 \subsection{\textcolor{companycolor}{Sprinklr}, \textcolor{companycolor}{Director of DataScience} \hfill Sep 2021 -- Present}
+\vspace{0.1cm}
 
 \subsubsection{\underline{AI Agents and Copilots}}
 \begin{itemize}
-    \item \textbf{Description:} Leading AI Copilot initiatives for automated workflows and analytics
+    \item \textbf{Description : } Leading AI Copilot initiatives for automated workflows and analytics
     \item Created automated checklist generation copilot for quality assurance processes, \textbf{saving 30-60 hours of implementation team time}
     \item Built MCP (Model Context Protocol) servers for tool integration and task automation, collated everything using MCP Jungle (still in progress), and designed multi-agent architectures for complex workflow orchestration to build a generalized platform
 \end{itemize}
 
 \subsubsection{\underline{Conversational Analytics}}
 \begin{itemize}
-    \item \textbf{Description : } Led development of "Conversation Analytics" suite (CD, AQM, Insights Hub), \textbf{generating tens of millions in revenue}.
+    \item \textbf{Description : } 
+    \item Led development of "Conversation Analytics" suite (CD, AQM, Insights Hub), \textbf{generating tens of millions in revenue}.
     \item Currently serving \textbf{6M + hits on internal LLM with 99.999\% availability} for real-time call analysis and agent feedback.
     \item Developed contact driver (CD), reducing the implementation time \textbf{from 5 weeks to 3 weeks} (targeting to reduce it to \textbf{1 week}).
     \item Designed AQM system, cutting the client implementation time from \textbf{3 weeks to 4 days}.
     \item Shipped "Insights Hub" \textbf{in 2 weeks}, providing insights into call root causes and aligning with intents.
     \item Led \textbf{10+ production-ready POCs} for new features like sentiment analysis and topic modeling.
-    \item Built and maintained a robust technology pipeline using
-        \textbf{Kubernetes}, \textbf{Kafka}, \textbf{MongoDB},
-        \textbf{Elasticsearch}, and \textbf{Inhouse LLMs}.
-    \item Managing a scrum team of \textbf{10+ developers} (senior and junior).
-    \item Optimized LLM hosting infrastructure, \textbf{saving \$200K per year} in hosting costs.
-    \item Ensuring \textbf{Security} for PII information using masking.
+    \item Built and maintained a robust technology pipeline using \textbf{Kubernetes}, \textbf{Kafka}, \textbf{MongoDB}, \textbf{Elasticsearch}, and \textbf{LLMs}.
+    \item Managing a scrum team of \textbf{9+ developers} (senior and junior).
 
 \end{itemize}
 
 \subsubsection{\underline{Smart Bidding and Bid Multiplier}}
 \begin{itemize}
     \item \textbf{Description :} Generation of bids for ad slots in different channel like Meta, Linkedin, Pintrest
-    \item Multiplying those bids for different demograph showing large affinity
-        for a particular ad \textbf{automated optimization of the bidding
-        ads}.
+    \item Multiplying those bids for different demograph showing large affinity for a particular ad (ongoing).
 \end{itemize}
 
 
@@ -152,16 +141,14 @@ footskip=0.5cm
     \item Using state of the art forecasting methods to predict incoming load for different partners.
     \item Allowing adjustment into forecasting, by grading anomalies. Achieving adherence upto \textbf{98\%} on event days
     \item Monte Carlo Simulation for computing staff requirement in omni-channel environment, in addition to natural queuing methods. Resulting in \textbf{adoption of module} for omni-channel client.
-    \item Using \textbf{Integer Programming} for generating optimal schedule
-        for agents, considering business constraints.
+    \item Using \textbf{Integer Programming} for generating optimal schedule for agents, taking into business constraints.
     \item Automation for constraint generation (ongoing).
     \item RL methods for \textbf{automated test case generation} in scheduling (ongoing).
 \end{itemize}
 
 
-
 \subsection{\textcolor{companycolor}{Voicezen}, \textcolor{companycolor}{Data Scientist} \hfill Jun 2019 -- Aug 2021}
-
+\vspace{0.1cm}
 \subsubsection{\underline{Automated Speech Recognition (ASR)}}
 \begin{itemize}
     \item \textbf{Description :} Creating a Speech to Text mechanism for India's Leading Telecom and DTH service Provider
@@ -178,7 +165,7 @@ footskip=0.5cm
 \end{itemize}
 
 \subsection{\textcolor{companycolor}{BCS Technology}, \textcolor{companycolor}{Data Engineer} \hfill Aug 2017 -- May 2019}
-
+\vspace{0.1cm}
 \subsubsection{\underline{Forecasting Ticket Sales}}
 \begin{itemize}
     \item Forecasting Ticket Sales for different airlines using LSTM models
@@ -192,10 +179,11 @@ footskip=0.5cm
 \section{Skills}
 %===============
 \begin{description}
-    \item[Technical] MLOPS (K8s, Prometheus, AWS, GCP), Mongo, Elastic Search,
-        Kafka, vLLM, In-house hosting,
-    \item[Language] Python, C, Cpp
+    \item[Technical] MLOPS (K8s, Prometheus, AWS, GCP), Mongo, Elastic Search
+    \item[Language] Python, C
+    \item[Laboratory] MLFlow
     \item[SoftSkills] Managing a 12+ member team comprising of leads and ICs.
+    \item[Interests] Chess enthusiast about 2k rated blitz and bullet player at lichess \href{https://lichess.org/@/beginner1729}{profile}.
 \end{description}
 
 
@@ -203,12 +191,10 @@ footskip=0.5cm
 %=================
 \begin{itemize}
     \item Counting the minimum number of arcs in an oriented graph having weak diameter 2 $|$  Publishing in the Discrete Applied Mathematics Journal March 2025 edition $|$ \href{https://www.sciencedirect.com/science/article/abs/pii/S0166218X24005365}{Link}
-    \item Optimized Agent Shift Scheduling Using Multi-Phase Allocation Approach. Published in IEEE International Conference on Industrial Engineering and Engineering Management (IEEM2025) $|$ \href{https://ieeexplore.ieee.org/document/11357825}{Link}
-    \item Metric for measuring the goodness of Taxonomy for LLM based
-        classification using Entropy as a Measure. (Ongoing)
+    \item Optimized Agent Shift Scheduling Using Multi-Phase Allocation Approach. Will be published in the IEEE International Conference on Industrial Engineering and Engineering Management (IEEM2025) Dec.
 \end{itemize}
 
-\section{Pet Projects / Open Source}
+\section{Pet Project}
 %=================
 \subsection{Option Selection}
 \begin{itemize}
