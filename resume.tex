@@ -113,16 +113,57 @@ footskip=0.5cm
 \subsection{\textcolor{companycolor}{Sprinklr},
 \textcolor{companycolor}{Director of ML Engineering} \hfill Sep 2021 -- Present}
 
-\subsubsection{\underline{AI Agents and Copilots}}
+\subsubsection{\underline{AI Agents Copilot \& Automated Agent Discovery}}
 \begin{itemize}
-    \item \textbf{Description:} Leading AI Copilot initiatives for automated workflows and analytics
-    \item Created automated checklist generation copilot for quality assurance processes, \textbf{saving 30-60 hours of implementation team time}
-    \item Built MCP (Model Context Protocol) servers for tool integration and task automation, collated everything using MCP Jungle (still in progress), and designed multi-agent architectures for complex workflow orchestration to build a generalized platform
+    \item \textbf{Description:} Led a team building a product for \textbf{fully automated agent discovery} --- from skill discovery to tool discovery with zero manual configuration --- powering AI Copilot initiatives for automated workflows and analytics.
+    \item Created an automated checklist generation copilot for quality assurance processes, \textbf{saving 30-60 hours of implementation team time} per rollout.
+    \item Inferred skills directly from client workflows and auto-mapped each skill to its tool and MCP server to auto-generate the agent definition, cutting \textbf{onboarding time from 1 month to 1 week} (\textbf{$\sim$75\% reduction}).
+    \item Leveraged automated discovery to spin up a dense ecosystem of \textbf{MCP servers and tool calls in a fraction of the earlier time}, collating them into \textit{MCP Jungle} for unified access (in progress).
+    \item Designed multi-agent architectures for complex workflow orchestration toward a generalized agent platform.
+\end{itemize}
+
+\subsubsection{\underline{Multi-Modal RAG}}
+\begin{itemize}
+    \item \textbf{Description:} Built an end-to-end RAG solution over
+        multi-source data --- \textbf{images}, \textbf{tables} and \textbf{text}.
+    \item \textbf{Problem:} Knowledge-base articles were laid out in a
+        haphazard manner, making it hard to verify human agents' correctness
+        and answer quality, where acceptable answers differed from requirement
+        to requirement.
+    \item Defined a \textbf{quantitative quality measure} to score answers and
+        align them with requirement-specific correctness criteria.
+    \item Indexed \textbf{multi-modal documents} (text, tables, images) into a
+        \textbf{single shared index space}, as proposed in the \textit{Argus}
+        paper, for \textbf{more accurate retrieval}.
+    \item Achieved a \textbf{$\sim$90\% retrieval hit rate}, standardizing
+        quality checks across requirements while reducing manual review effort.
+\end{itemize}
+
+\subsubsection{\underline{PII Masking}}
+\begin{itemize}
+    \item \textbf{Description:} Built a PII masking layer by
+        \textbf{fine-tuning open-source PII models} to detect and mask
+        sensitive entities.
+    \item Fine-tuned with \textbf{custom classification labels}, extending
+        the models beyond their stock entity set.
+    \item Added \textbf{multilingual token-level identification} so PII is
+        caught across languages.
+    \item \textbf{Benchmarked} the models across \textbf{multiple GPU pod
+        types} to compare serving performance.
+\end{itemize}
+
+\subsubsection{\underline{LLM Guardrails}}
+\begin{itemize}
+    \item \textbf{Description:} Designed \textbf{LLM guardrails} on a
+        \textbf{scaffolded model structure} for \textbf{faster response}.
+    \item Used \textbf{System-1 models} (fast, lightweight) to run the
+        guardrail checks instead of heavier reasoning models.
+    \item Used \textbf{connection pooling} for the guardrail model calls.
 \end{itemize}
 
 \subsubsection{\underline{Conversational Analytics}}
 \begin{itemize}
-    \item \textbf{Description : } Led development of "Conversation Analytics" suite (CD, AQM, Insights Hub), \textbf{generating tens of millions in revenue}.
+    \item \textbf{Description : } Led development of "Conversation Analytics" suite (CD, AQM, CSAT, Insights Hub), \textbf{generating tens of millions in revenue}.
     \item Currently serving \textbf{6M + hits on internal LLM with 99.999\% availability} for real-time call analysis and agent feedback.
     \item Developed contact driver (CD), reducing the implementation time \textbf{from 5 weeks to 3 weeks} (targeting to reduce it to \textbf{1 week}).
     \item Designed AQM system, cutting the client implementation time from \textbf{3 weeks to 4 days}.
@@ -133,6 +174,9 @@ footskip=0.5cm
         \textbf{Elasticsearch}, and \textbf{Inhouse LLMs}.
     \item Managing a scrum team of \textbf{10+ developers} (senior and junior).
     \item Optimized LLM hosting infrastructure, \textbf{saving \$200K per year} in hosting costs.
+    \item \textbf{Cut costs by 40\%} with \textbf{pre-emptive time-based
+        scaling using KEDA}, scaling ahead of expected load so the savings
+        came \textbf{without losing out on latency}.
     \item Ensuring \textbf{Security} for PII information using masking.
 
 \end{itemize}
@@ -205,12 +249,40 @@ footskip=0.5cm
 \begin{itemize}
     \item Counting the minimum number of arcs in an oriented graph having weak diameter 2 $|$  Publishing in the Discrete Applied Mathematics Journal March 2025 edition $|$ \href{https://www.sciencedirect.com/science/article/abs/pii/S0166218X24005365}{Link}
     \item Optimized Agent Shift Scheduling Using Multi-Phase Allocation Approach. Published in IEEE International Conference on Industrial Engineering and Engineering Management (IEEM2025) $|$ \href{https://ieeexplore.ieee.org/document/11357825}{Link}
+    \item When is Selecting Your Data Better than Using All of It? Ishaan
+        Dutta, Soham Kalburgi, Utkarsh Sah and Koushik Kumar Dey. Published
+        in ACML 2026 $|$ \href{https://openreview.net/forum?id=WvJVtKm9yd}{Link}
     \item Metric for measuring the goodness of Taxonomy for LLM based
         classification using Entropy as a Measure. (Ongoing)
 \end{itemize}
 
 \section{Pet Projects / Open Source}
 %=================
+\subsection{Paper Reader $|$ \href{https://github.com/beginner1729/paper-reader-with-RAG}{GithubLink} \hfill}
+\begin{itemize}
+    \item \textbf{Multi-agent pipeline} that takes an arXiv link, reads the
+        paper's TeX source and key citations, and generates an
+        \textbf{interactive explainer website} with diagrams and a linked glossary.
+    \item Five chained agents (fetch, resource gathering, explanation, review,
+        website), packaged for \textbf{OpenCode, Claude Code, Codex CLI and Cursor}.
+\end{itemize}
+
+\subsection{Interrogator $|$ \href{https://github.com/beginner1729/interrogator-prompt}{GithubLink} \hfill}
+\begin{itemize}
+    \item Agent that turns a \textbf{vague coding requirement into a clear
+        spec} by questioning the user across 9 aspects, then emits a project
+        plan and \textbf{Jira-style tickets} (Epics, Stories, Dev Tasks) grouped
+        into dependency waves so coding agents can \textbf{implement them in parallel}.
+\end{itemize}
+
+\subsection{Repo Reader $|$ \href{https://github.com/beginner1729/repo-reader}{GithubLink} \hfill}
+\begin{itemize}
+    \item Multi-agent pipeline that \textbf{auto-documents an existing
+        codebase}: builds a knowledge graph of the code, writes per-concept
+        summaries, and produces deep-dive docs with highlighted snippets,
+        refreshed on every commit.
+\end{itemize}
+
 \subsection{Option Selection}
 \begin{itemize}
     \item Used Liner programming to assign derivative position at Indian Markets
